@@ -19,5 +19,21 @@ def converter(entrada, saida):
     print "convertido: %s" % saida
 
 
+def contar_linhas(entrada):
+    """Conta quantas linhas o log tem, para conferir se a conversão não perdeu nenhuma.
+
+    Args:
+        entrada: Caminho do log do datalogger.
+
+    Returns:
+        Número de linhas do arquivo.
+    """
+    total = 0
+    for _ in open(entrada):
+        total += 1
+    print "linhas: %d" % total
+    return total
+
+
 if __name__ == "__main__":
     converter(sys.argv[1], sys.argv[2])
