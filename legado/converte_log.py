@@ -19,5 +19,13 @@ def converter(entrada, saida):
     print "convertido: %s" % saida
 
 
+def contar_linhas(entrada):
+    total = 0
+    for _ in open(entrada):
+        total += 1
+    print "linhas: %d" % total
+    return total
+
+
 if __name__ == "__main__":
     converter(sys.argv[1], sys.argv[2])
