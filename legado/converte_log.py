@@ -1,0 +1,23 @@
+"""Converte o log antigo do datalogger (Python 2.7) para CSV.
+
+Mantido como estava em 2017: roda só no Python 2.7, que é o que o computador do
+datalogger tem. Uso: python2 converte_log.py entrada.log saida.csv
+"""
+import sys
+
+
+def converter(entrada, saida):
+    """Troca o separador ';' por ',' linha a linha.
+
+    Args:
+        entrada: Caminho do log do datalogger.
+        saida: Caminho do CSV a gerar.
+    """
+    with open(entrada) as origem, open(saida, "w") as destino:
+        for linha in origem:
+            destino.write(linha.replace(";", ","))
+    print "convertido: %s" % saida
+
+
+if __name__ == "__main__":
+    converter(sys.argv[1], sys.argv[2])

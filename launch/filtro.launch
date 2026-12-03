@@ -1,0 +1,5 @@
+<launch>
+  <node pkg="filtro_imu" type="no_filtro.py" name="filtro_imu" output="screen">
+    <param name="janela" value="10" />
+  </node>
+</launch>
