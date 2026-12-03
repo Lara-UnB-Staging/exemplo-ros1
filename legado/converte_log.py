@@ -20,6 +20,14 @@ def converter(entrada, saida):
 
 
 def contar_linhas(entrada):
+    """Conta quantas linhas o log tem, para conferir se a conversão não perdeu nenhuma.
+
+    Args:
+        entrada: Caminho do log do datalogger.
+
+    Returns:
+        Número de linhas do arquivo.
+    """
     total = 0
     for _ in open(entrada):
         total += 1
